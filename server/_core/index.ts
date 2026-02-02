@@ -7,6 +7,8 @@ import { registerOAuthRoutes } from "./oauth";
 import { appRouter } from "../routers";
 import { createContext } from "./context";
 import { serveStatic, setupVite } from "./vite";
+import audioStreamHandler from "../audioStreamHandler";
+import botHandler from "../botHandler";
 
 function isPortAvailable(port: number): Promise<boolean> {
   return new Promise(resolve => {
@@ -35,6 +37,13 @@ async function startServer() {
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
   // OAuth callback under /api/oauth/callback
   registerOAuthRoutes(app);
+  
+  // Audio streaming API
+  app.use("/api/audio", audioStreamHandler);
+  
+  // Telegram bot webhook
+  app.use("/api/bot", botHandler);
+  
   // tRPC API
   app.use(
     "/api/trpc",

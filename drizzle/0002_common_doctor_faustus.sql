@@ -1,0 +1,1 @@
+ALTER TABLE `tracks` MODIFY COLUMN `category` enum('albums','singles','features','demos') NOT NULL DEFAULT 'demos';

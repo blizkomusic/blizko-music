@@ -1,5 +1,27 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1770066636026,
+      "tag": "0000_daily_edwin_jarvis",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1770066858304,
+      "tag": "0001_warm_jubilee",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1770067479048,
+      "tag": "0002_common_doctor_faustus",
+      "breakpoints": true
+    }
+  ]
 }

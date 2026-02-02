@@ -1,0 +1,9 @@
+{
+  "query": "ALTER TABLE `tracks` MODIFY COLUMN `category` enum('albums','singles','features','demos') NOT NULL DEFAULT 'demos';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2zMHHJrDLfAn1QW.f59f2a4906e7 --database cLjRgfCXeTKdwKHNFxhdLn --execute ALTER TABLE `tracks` MODIFY COLUMN `category` enum('albums','singles','features','demos') NOT NULL DEFAULT 'demos';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 1935
+}
