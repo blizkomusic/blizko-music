@@ -30,3 +30,11 @@
 - [ ] Test audio streaming
 - [ ] Set up domain
 - [ ] Create instructions
+
+
+## URGENT FIXES NEEDED
+- [ ] Sync tracks from Google Drive to database
+- [ ] Deploy to Railway.app
+- [ ] Configure Web App URL in BotFather
+- [ ] Set up bot webhook
+- [ ] Test bot on Telegram mobile
