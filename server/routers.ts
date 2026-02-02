@@ -30,7 +30,7 @@ export const appRouter = router({
 
     // Get tracks by category
     getByCategory: publicProcedure
-      .input(z.enum(["albums", "singles", "features", "demos"]))
+      .input(z.enum(["XXX", "БРОСЬ", "Демки"]))
       .query(async ({ input }) => {
         return db.getTracksByCategory(input);
       }),
@@ -57,7 +57,7 @@ export const appRouter = router({
         duration: z.number().positive(),
         googleDriveId: z.string().min(1),
         googleDriveName: z.string().min(1),
-        category: z.enum(["albums", "singles", "features", "demos"]),
+        category: z.enum(["XXX", "БРОСЬ", "Демки"]),
         coverUrl: z.string().optional(),
       }))
       .mutation(async ({ input }) => {
@@ -79,7 +79,7 @@ export const appRouter = router({
         title: z.string().optional(),
         artist: z.string().optional(),
         duration: z.number().positive().optional(),
-        category: z.enum(["albums", "singles", "features", "demos"]).optional(),
+        category: z.enum(["XXX", "БРОСЬ", "Демки"]).optional(),
         coverUrl: z.string().optional(),
         isActive: z.boolean().optional(),
       }))

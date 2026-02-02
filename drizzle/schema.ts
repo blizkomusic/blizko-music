@@ -36,7 +36,7 @@ export const tracks = mysqlTable("tracks", {
   googleDriveId: varchar("googleDriveId", { length: 255 }).notNull().unique(),
   googleDriveName: varchar("googleDriveName", { length: 255 }).notNull(),
   coverUrl: text("coverUrl"), // S3 URL for album cover
-  category: mysqlEnum("category", ["albums", "singles", "features", "demos"]).default("demos").notNull(),
+  category: mysqlEnum("category", ["XXX", "БРОСЬ", "Демки"]).default("Демки").notNull(),
   isActive: boolean("isActive").default(true).notNull(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
@@ -44,7 +44,7 @@ export const tracks = mysqlTable("tracks", {
 
 export type Track = typeof tracks.$inferSelect;
 export type InsertTrack = typeof tracks.$inferInsert;
-export type TrackCategory = 'albums' | 'singles' | 'features' | 'demos';
+export type TrackCategory = 'XXX' | 'БРОСЬ' | 'Демки';
 
 /**
  * Playlists table - stores user-created playlists

@@ -97,7 +97,7 @@ export async function getAllTracks() {
   return db.select().from(tracks).where(eq(tracks.isActive, true)).orderBy(desc(tracks.createdAt));
 }
 
-export async function getTracksByCategory(category: 'albums' | 'singles' | 'features' | 'demos') {
+export async function getTracksByCategory(category: 'XXX' | 'БРОСЬ' | 'Демки') {
   const db = await getDb();
   if (!db) return [];
   

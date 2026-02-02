@@ -1,0 +1,1 @@
+ALTER TABLE `tracks` MODIFY COLUMN `category` enum('XXX','БРОСЬ','Демки') NOT NULL DEFAULT 'Демки';

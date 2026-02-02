@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Play, Pause, SkipBack, SkipForward, Volume2, Music } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 
-type Category = 'albums' | 'singles' | 'features' | 'demos';
+type Category = 'XXX' | 'БРОСЬ' | 'Демки';
 
 interface Track {
   id: number;
@@ -14,15 +14,14 @@ interface Track {
 }
 
 const CATEGORY_LABELS: Record<Category, string> = {
-  albums: 'Альбомы',
-  singles: 'Синглы',
-  features: 'Фиты',
-  demos: 'Демки'
+  'XXX': 'XXX',
+  'БРОСЬ': 'БРОСЬ',
+  'Демки': 'Демки'
 };
 
 export default function MusicPlayer() {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [currentCategory, setCurrentCategory] = useState<Category>('albums');
+  const [currentCategory, setCurrentCategory] = useState<Category>('XXX');
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
@@ -153,22 +152,22 @@ export default function MusicPlayer() {
       <audio ref={audioRef} crossOrigin="anonymous" />
       
       {/* Main container */}
-      <div className="relative z-10 flex flex-col h-screen max-w-md mx-auto">
+      <div className="relative z-10 flex flex-col h-screen w-screen md:max-w-md md:mx-auto">
         {/* Header */}
-        <div className="px-4 pt-6 pb-4 border-b border-cyan-500/30">
-          <h1 className="text-2xl font-black tracking-wider" style={{
+        <div className="px-3 pt-4 pb-3 border-b border-cyan-500/30">
+          <h1 className="text-xl md:text-2xl font-black tracking-wider" style={{
             textShadow: '0 0 10px rgba(0,255,255,0.5), 2px 2px 0 rgba(255,0,255,0.3)'
           }}>
             ▌▌ BLIZKO MUSIC ▌▌
           </h1>
-          <p className="text-xs text-cyan-400/70 mt-1 font-mono">
+          <p className="text-xs text-cyan-400/70 mt-0.5 font-mono">
             &gt; SYSTEM INITIALIZED
           </p>
         </div>
 
         {/* Album Cover */}
-        <div className="flex-1 flex items-center justify-center px-4 py-8">
-          <div className="relative w-full aspect-square max-w-xs">
+        <div className="flex-1 flex items-center justify-center px-3 py-6 min-h-0">
+          <div className="relative w-full aspect-square max-w-xs max-h-72 md:max-h-96">
             <div className="absolute inset-0 bg-gradient-to-br from-cyan-900/20 to-magenta-900/20 rounded-lg border-2 border-cyan-500/50 overflow-hidden">
               {currentTrack?.coverUrl ? (
                 <img
@@ -269,11 +268,11 @@ export default function MusicPlayer() {
         </div>
 
         {/* Category tabs */}
-        <div className="px-2 py-4 border-t border-cyan-500/30 space-y-2 overflow-y-auto flex-1">
+        <div className="px-2 py-3 border-t border-cyan-500/30 space-y-2 overflow-y-auto flex-1 min-h-0">
           <p className="text-xs text-cyan-400/70 font-mono px-2">
             &gt; SELECT CATEGORY
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-3 md:grid-cols-2 gap-2">
             {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
               <button
                 key={key}
@@ -298,7 +297,7 @@ export default function MusicPlayer() {
             <p className="text-xs text-cyan-400/70 font-mono px-2">
               &gt; TRACK LIST ({categoryTracks.length})
             </p>
-            <div className="space-y-1 max-h-40 overflow-y-auto">
+            <div className="space-y-1 max-h-32 md:max-h-40 overflow-y-auto">
               {isLoading ? (
                 <p className="text-xs text-cyan-400/50 px-2">Loading tracks...</p>
               ) : categoryTracks.length === 0 ? (

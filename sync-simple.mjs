@@ -10,9 +10,9 @@ if (!DATABASE_URL) {
 }
 
 const CATEGORIES = {
-  'XXX': 'albums',
-  'БРОСЬ': 'singles',
-  'DEMO': 'demos'
+  'XXX': 'XXX',
+  'БРОСЬ': 'БРОСЬ',
+  'DEMO': 'Демки'
 };
 
 async function main() {
@@ -44,6 +44,9 @@ async function main() {
         );
 
         console.log(`Found ${audioFiles.length} audio files\n`);
+
+        // Sort audio files by name to maintain order
+        audioFiles.sort((a, b) => a.Name.localeCompare(b.Name));
 
         for (const file of audioFiles) {
           const title = file.Name.replace(/\.[^/.]+$/, '');

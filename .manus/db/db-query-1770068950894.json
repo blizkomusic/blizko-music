@@ -1,0 +1,9 @@
+{
+  "query": "DELETE FROM `tracks`; ALTER TABLE `tracks` MODIFY COLUMN `category` enum('XXX','БРОСЬ','Демки') NOT NULL DEFAULT 'Демки';",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway02.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2zMHHJrDLfAn1QW.f59f2a4906e7 --database cLjRgfCXeTKdwKHNFxhdLn --execute DELETE FROM `tracks`; ALTER TABLE `tracks` MODIFY COLUMN `category` enum('XXX','БРОСЬ','Демки') NOT NULL DEFAULT 'Демки';",
+  "rows": [],
+  "messages": [],
+  "stdout": "",
+  "stderr": "",
+  "execution_time_ms": 803
+}
