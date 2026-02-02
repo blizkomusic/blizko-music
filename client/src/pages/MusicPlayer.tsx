@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect, useCallback } from 'react';
 import { Play, Pause, SkipBack, SkipForward, Volume2, Music } from 'lucide-react';
 import { trpc } from '@/lib/trpc';
 
@@ -40,12 +40,22 @@ export default function MusicPlayer() {
   // Update audio source when track changes
   useEffect(() => {
     if (currentTrack && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
       audioRef.current.src = `/api/audio/stream/${currentTrack.id}`;
+      // Wait for source to load before playing
       if (isPlaying) {
-        audioRef.current.play().catch(err => console.error('Play error:', err));
+        const playPromise = audioRef.current.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(err => {
+            if (err.name !== 'AbortError') {
+              console.error('Play error:', err);
+            }
+          });
+        }
       }
     }
-  }, [currentTrack?.id]);
+  }, [currentTrack?.id, isPlaying]);
 
   useEffect(() => {
     const audio = audioRef.current;
@@ -78,7 +88,14 @@ export default function MusicPlayer() {
     if (!audio) return;
 
     if (isPlaying) {
-      audio.play().catch(e => console.error('Play error:', e));
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(e => {
+          if (e.name !== 'AbortError') {
+            console.error('Play error:', e);
+          }
+        });
+      }
     } else {
       audio.pause();
     }
@@ -106,9 +123,13 @@ export default function MusicPlayer() {
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newTime = parseFloat(e.target.value);
-    if (audioRef.current) {
-      audioRef.current.currentTime = newTime;
-      setCurrentTime(newTime);
+    if (audioRef.current && !isNaN(newTime)) {
+      try {
+        audioRef.current.currentTime = newTime;
+        setCurrentTime(newTime);
+      } catch (err) {
+        console.error('Seek error:', err);
+      }
     }
   };
 
