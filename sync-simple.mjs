@@ -22,6 +22,10 @@ async function main() {
     user: url.username,
     password: url.password,
     database: url.pathname.slice(1),
+    port: url.port || 4000,
+    ssl: {
+      rejectUnauthorized: false
+    },
   });
 
   try {
